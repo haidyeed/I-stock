@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Builder;
 
 class InventoryItem extends Model
 {
-        use HasFactory;
+    use HasFactory;
 
-        protected $fillable = [
+    protected $fillable = [
         'name',
         'sku',
         'price',
