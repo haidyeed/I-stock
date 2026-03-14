@@ -12,6 +12,16 @@ class StockObserver
     {
         //clear old cache
         DB::table('cache')->where('key', 'like', '%stocks_page_%')->delete();
+        //create stock transfer (added)
+        DB::table('stock_transfers')->insert([
+            'from_warehouse_id' => $stock->warehouse_id,
+            'inventory_item_id' => $stock->inventory_item_id,
+            'quantity' => $stock->quantity,
+            'user_id' => $stock->user_id,
+            'type' => 'stock_added',
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
         //check new stock level
         $this->lowStockDetector($stock);
     }
@@ -29,6 +39,16 @@ class StockObserver
     {
         //clear old cache
         DB::table('cache')->where('key', 'like', '%stocks_page_%')->delete();
+        //create stock transfer (damaged)
+        DB::table('stock_transfers')->insert([
+            'from_warehouse_id' => $stock->warehouse_id,
+            'inventory_item_id' => $stock->inventory_item_id,
+            'quantity' => $stock->quantity,
+            'user_id' => $stock->user_id,
+            'type' => 'stock_damaged',
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
         //check new stock level
         $this->lowStockDetector($stock);
 

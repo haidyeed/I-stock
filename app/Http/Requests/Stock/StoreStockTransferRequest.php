@@ -27,7 +27,7 @@ class StoreStockTransferRequest extends FormRequest
         return [
             'quantity' => 'required|integer|min:1',
             'from_warehouse_id' => 'required|exists:warehouses,id|different:to_warehouse_id',
-            'to_warehouse_id' => 'nullable|exists:warehouses,id',
+            'to_warehouse_id' => 'nullable|exists:warehouses,id|prohibited_unless:type,stock_transferred',
             'inventory_item_id' => 'required|exists:inventory_items,id',
             'type' => ['required',
                 Rule::in([

@@ -5,49 +5,57 @@ namespace App\Observers;
 use App\Models\Stock;
 use App\Models\StockTransfer;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class StockTransferObserver
 {
     public function creating(StockTransfer $stockTransfer)
     {
-        $fromWarehouseId = $stockTransfer->from_warehouse_id;
-        $toWarehouseId   = $stockTransfer->to_warehouse_id;
+    DB::beginTransaction();
+        try{
+            $fromWarehouseId = $stockTransfer->from_warehouse_id;
+            $toWarehouseId   = $stockTransfer->to_warehouse_id;
 
-        switch ($stockTransfer->type) {
-            case 'stock_added':
-                // Increase stock in the source warehouse
-                $this->stockIncrease($stockTransfer, $fromWarehouseId);
-                break;
+            switch ($stockTransfer->type) {
+                case 'stock_added':
+                    // Increase stock in the source warehouse
+                    $this->stockIncrease($stockTransfer, $fromWarehouseId);
+                    break;
 
-            case 'stock_transferred':
-                // Increase stock in the source warehouse
-                // Decrease stock in the destination warehouse
-                $this->stockDecrease($stockTransfer, $fromWarehouseId);
-                if ($toWarehouseId) {
-                    $this->stockIncrease($stockTransfer, $toWarehouseId);
-                }else{
-                    throw new \InvalidArgumentException("Unknown stock destination: {$toWarehouseId}");
-                }
-                break;
+                case 'stock_transferred':
+                    // Increase stock in the source warehouse
+                    // Decrease stock in the destination warehouse
+                    $this->stockDecrease($stockTransfer, $fromWarehouseId);
+                    if ($toWarehouseId) {
+                        $this->stockIncrease($stockTransfer, $toWarehouseId);
+                    }else{
+                        throw new \InvalidArgumentException("Unknown stock destination: {$toWarehouseId}");
+                    }
+                    break;
 
-            case 'stock_picked':
-                // Decrease stock in the source warehouse
-                $this->stockDecrease($stockTransfer, $fromWarehouseId);
-                break;
+                case 'stock_picked':
+                    // Decrease stock in the source warehouse
+                    $this->stockDecrease($stockTransfer, $fromWarehouseId);
+                    break;
 
-            case 'stock_dropped':
-                // Increase stock in the source warehouse
-                $this->stockIncrease($stockTransfer, $fromWarehouseId);
-                break;
+                case 'stock_returned':
+                    // Increase stock in the source warehouse
+                    $this->stockIncrease($stockTransfer, $fromWarehouseId);
+                    break;
 
-            case 'stock_damaged':
-                // Decrease stock in the source warehouse
-                $this->stockDecrease($stockTransfer, $fromWarehouseId);
-                break;
+                case 'stock_damaged':
+                    // Decrease stock in the source warehouse
+                    $this->stockDecrease($stockTransfer, $fromWarehouseId);
+                    break;
 
-            default:
-                throw new \InvalidArgumentException("Unknown stock transfer type: {$stockTransfer->type}");
-        }
+                default:
+                    throw new \InvalidArgumentException("Unknown stock transfer type: {$stockTransfer->type}");
+            }
+        DB::commit();
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            throw $e; // rethrow so controller/handler can catch it
+        }    
     }
 
     private function stockIncrease(StockTransfer $stockTransfer,$warehouseId){
