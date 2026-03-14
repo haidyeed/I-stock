@@ -41,4 +41,10 @@ class StockTransferController extends Controller
         }
     }
 
+    //TODO:: a daily scheduled task for reporting if there is any conflicts between stock transfers calculations and stocks quantity
+            //by comparing quantity of each inventory_item_id in warehouse_id coming from stock transfers calculation (sum quantity according to type)
+            //and the quantity value of this  inventory_item_id in warehouse_id coming from the stocks table
+            //and if any change is found report it in a reports table listing user_id, warehouse_id , inventory_item_id, calculated_quantity, stock quantity at specific time (reported_at)
+            //this background daily task will helped in tracking any changes and handling any uncertain situation that may happen.
+
 }

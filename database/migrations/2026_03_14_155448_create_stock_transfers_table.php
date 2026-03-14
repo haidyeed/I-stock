@@ -22,7 +22,7 @@ return new class extends Migration
             // I assumed that stocks always will be integer units but this assumption may vary
             $table->integer('quantity')->default(0)->index(); 
             $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete(); 
-            $table->enum('type', [
+            $table->enum('type', [ //I assumed thet these are all cases of stock moves but this assumption may vary
                 'stock_added', //added from suppliers or new purchased
                 'stock_transferred', //transferred between 2 warehouses
                 'stock_picked', //picked by delivery heros or workers
