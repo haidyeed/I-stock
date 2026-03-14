@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\InventoryItem\StoreInventoryItemRequest;
 use App\Http\Requests\InventoryItem\UpdateInventoryItemRequest;
 use App\Models\InventoryItem;
+use Illuminate\Http\Request;
+use App\Services\InventoryItemService;
 
 class InventoryItemController extends Controller
 {
@@ -79,6 +81,24 @@ class InventoryItemController extends Controller
 
             return response()->json(['error' => 'inventory item deletion failed', 'message' => $e->getMessage()], 400);
 
+        }
+
+    }
+
+    // GET /api/inventoryItem/search?name=phone&max_price=1000&min_price=800
+    public function search(Request $request){
+        $filters = $request->only(['name', 'min_price', 'max_price']);
+
+        try {
+
+            $inventoryItemService = new inventoryItemService;
+            $inventoryItems = $inventoryItemService->searchInventoryItems($filters);
+            return response()->json(['message' => 'Inventory Items found','data' => $inventoryItems], 200);
+
+        } catch (\Exception $e) {
+
+            return response()->json(['error' => 'inventory item search failed', 'message' => $e->getMessage()], 400);
+        
         }
 
     }
