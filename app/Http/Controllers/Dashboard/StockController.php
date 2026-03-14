@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Stock\StoreStockRequest;
 use App\Models\Stock;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 class StockController extends Controller
 {
@@ -15,8 +16,17 @@ class StockController extends Controller
      *
      */
     public function show($id = null)
-    {
-        $stocks = $id ? Stock::findOrFail($id) : Stock::paginate(10, ['*'], 'stockpage');
+    {        
+        if($id){
+            $stocks = Stock::findOrFail($id);
+            return response()->json([ 'success' => true, 'data' => $stocks]);
+        }
+        
+        $cacheKey = "stocks_page_" . request()->query('stockpage', 1);
+        $stocks = Cache::remember($cacheKey, 600, function () {
+            return Stock::paginate(10, ['*'], 'stockpage');
+        });
+        
         return response()->json([ 'success' => true, 'data' => $stocks]);
     }
 
