@@ -17,6 +17,7 @@ Route::group(['middleware' => 'auth:api'], function(){
     //Inventory Item routes
     Route::apiResource('inventoryItems', InventoryItemController::class);
     Route::get('/inventoryItems', [InventoryItemController::class, 'show'])->name('list.inventory.items'); //to override index method by show method
+    Route::get('/inventoryItem/search', [InventoryItemController::class, 'search'])->name('search.inventory.items');
 
     //Warehouse routes
     Route::apiResource('warehouses', WarehouseController::class);
