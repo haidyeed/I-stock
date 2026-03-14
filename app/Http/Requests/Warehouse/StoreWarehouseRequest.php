@@ -25,10 +25,10 @@ class StoreWarehouseRequest extends FormRequest
     public function rules()
     {
         return [
-            'location' => 'required|min:5|max:500',
+            'location' => 'required|min:2|max:500',
             'status' => 'in:0,1',
             'order' => 'numeric|min:0',
-            'name' => ['required','min:5','max:255',
+            'name' => ['required','min:2','max:255',
                 Rule::unique('warehouses')->where(function ($query) {
                     return $query->where('location', $this->location);
                 }),

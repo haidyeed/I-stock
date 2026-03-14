@@ -24,8 +24,8 @@ class StoreInventoryItemRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|min:5|max:255',
-            'sku' => 'required|min:5|max:255|unique:inventory_items,sku',
+            'name' => 'required|min:2|max:255',
+            'sku' => 'required|min:2|max:255|unique:inventory_items,sku',
             'price' => 'required|numeric|min:1',
             'status' => 'in:0,1',
             'order' => 'numeric|min:0',
