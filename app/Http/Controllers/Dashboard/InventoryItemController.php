@@ -91,7 +91,7 @@ class InventoryItemController extends Controller
 
         try {
 
-            $inventoryItemService = new inventoryItemService;
+            $inventoryItemService = new InventoryItemService;
             $inventoryItems = $inventoryItemService->searchInventoryItems($filters);
             return response()->json(['message' => 'Inventory Items found','data' => $inventoryItems], 200);
 

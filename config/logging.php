@@ -127,6 +127,15 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
+        // log channel for Email Notification
+        'notification' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/notification/email.log'),
+            'level' => 'debug',
+            'permission' => 0775,
+            'days' => 2,
+        ],
+
     ],
 
 ];

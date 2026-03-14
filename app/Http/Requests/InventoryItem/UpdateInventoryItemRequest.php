@@ -25,7 +25,7 @@ class UpdateInventoryItemRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'string|min:5|max:255',
+            'name' => 'string|min:2|max:255',
             'price' => 'numeric|min:1',
             'status' => 'in:0,1',
             'order' => 'numeric|min:0',

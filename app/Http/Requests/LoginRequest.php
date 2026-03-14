@@ -26,8 +26,8 @@ class LoginRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required',
-            'password' => 'required'
+            'name' => 'required|string|max:255',
+            'password' => 'required|string|min:6|max:30'
         ];
     }
 
