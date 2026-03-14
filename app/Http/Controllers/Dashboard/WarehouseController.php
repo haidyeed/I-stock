@@ -53,12 +53,12 @@ class WarehouseController extends Controller
 
             $request->validate([
                 'name' => [
-                    'required','min:5','max:255',
+                    'required','min:2','max:255',
                     Rule::unique('warehouses')
                         ->where(fn($query) => $query->where('location', $request->location))
                         ->ignore($id),
                 ],
-                'location' => 'required|min:5|max:500',
+                'location' => 'required|min:2|max:500',
             ]);
             
             $warehouse->update($request->validated());

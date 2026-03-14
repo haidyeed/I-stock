@@ -25,8 +25,8 @@ class StoreStockTransferRequest extends FormRequest
     public function rules()
     {
         return [
-            'quantity' => 'required|integer|min:0',
-            'from_warehouse_id' => 'required|exists:warehouses,id',
+            'quantity' => 'required|integer|min:1',
+            'from_warehouse_id' => 'required|exists:warehouses,id|different:to_warehouse_id',
             'to_warehouse_id' => 'nullable|exists:warehouses,id',
             'inventory_item_id' => 'required|exists:inventory_items,id',
             'type' => ['required',

@@ -26,7 +26,7 @@ class UpdateInventoryItemRequest extends FormRequest
     {
         return [
             'name' => 'string|min:2|max:255',
-            'price' => 'numeric|min:1',
+            'price' => 'numeric|min:0',
             'status' => 'in:0,1',
             'order' => 'numeric|min:0',
         ];
