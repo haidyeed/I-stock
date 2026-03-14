@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Dashboard\{InventoryItemController,WarehouseController, StockController};
+use App\Http\Controllers\Dashboard\{InventoryItemController,WarehouseController, StockController, StockTransferController};
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 
@@ -26,6 +26,11 @@ Route::group(['middleware' => 'auth:api'], function(){
     //Stock routes
     Route::apiResource('stocks', StockController::class);
     Route::get('/stocks', [StockController::class, 'show'])->name('list.stocks'); //to override index method by show method
+
+    //Sock Transfer routes
+    Route::get('/stock-transfers', [StockTransferController::class, 'show'])->name('list.stocks'); //to override index method by show method
+    Route::get('/stock-transfers/{id}', [StockTransferController::class, 'show'])->name('view.stocks');
+    Route::post('/stock-transfers', [StockTransferController::class, 'store'])->name('store.stocks'); 
 
 
 });
