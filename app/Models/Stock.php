@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Events\LowStockDetected;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,6 +21,8 @@ class Stock extends Model
         static::saving(function ($stock) {
             if ($stock->quantity < 0) {
                 throw new \Exception('Quantity must always be greater than or equals zero.');
+            }elseif($stock->quantity < 50){
+                event(new LowStockDetected($stock));
             }
         });
     }

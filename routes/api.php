@@ -28,9 +28,9 @@ Route::group(['middleware' => 'auth:api'], function(){
     Route::get('/stocks', [StockController::class, 'show'])->name('list.stocks'); //to override index method by show method
 
     //Sock Transfer routes
-    Route::get('/stock-transfers', [StockTransferController::class, 'show'])->name('list.stocks'); //to override index method by show method
-    Route::get('/stock-transfers/{id}', [StockTransferController::class, 'show'])->name('view.stocks');
-    Route::post('/stock-transfers', [StockTransferController::class, 'store'])->name('store.stocks'); 
+    Route::get('/stock-transfers', [StockTransferController::class, 'show'])->name('list.stock.transfers'); //to override index method by show method
+    Route::get('/stock-transfers/{id}', [StockTransferController::class, 'show'])->name('view.stock.transfers');
+    Route::post('/stock-transfers', [StockTransferController::class, 'store'])->name('store.stock.transfers'); 
 
 
 });
